@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Diary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f3eff9;--paper:#fffdfb;--ink:#2a2140;--muted:#6e648a;--line:#e3dcf0;--accent:#b0366f;--accent-ink:#fff;--rule:#e9e2f3;
+--ui:'DM Sans',system-ui,sans-serif;--hand:'Caveat','Segoe Script','Bradley Hand',cursive;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1429;--paper:#262040;--ink:#f1ebfa;--muted:#a79cc4;--line:#3a3158;--accent:#ee8fbd;--accent-ink:#2a1020;--rule:#32294f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1429;--paper:#262040;--ink:#f1ebfa;--muted:#a79cc4;--line:#3a3158;--accent:#ee8fbd;--accent-ink:#2a1020;--rule:#32294f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}
+h1{font-family:var(--hand);font-size:3rem;font-weight:600;margin:0;line-height:1}
+.sub{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:6px 14px 14px 6px;border-left:6px solid var(--accent);padding:18px;box-shadow:0 8px 24px rgba(40,20,80,.08)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+input[type=date],input[type=text],input[type=search]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input[type=text]{flex:1;min-width:160px;font-family:var(--hand);font-size:1.5rem;padding:4px 10px}
+.moods{display:flex;gap:4px}
+.mood{font-size:1.4rem;background:none;border:2px solid transparent;border-radius:50%;width:42px;height:42px;cursor:pointer;line-height:1}
+.mood[aria-pressed=true]{border-color:var(--accent);background:var(--bg)}
+textarea{width:100%;min-height:260px;resize:vertical;border:0;outline:0;color:var(--ink);font-family:var(--hand);font-size:1.6rem;line-height:34px;padding:2px 4px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,var(--rule) 33px,var(--rule) 34px)}
+textarea::placeholder,input::placeholder{color:var(--muted);opacity:.7}
+.actions{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:var(--accent)}
+.status{color:var(--muted);font-size:.85rem;margin-left:auto}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font-family:var(--hand);font-size:2rem;margin:32px 0 8px}
+.search{width:100%;margin-bottom:12px}
+.entry{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.entry[aria-current=true]{border-color:var(--accent)}
+.entry .meta{color:var(--muted);font-size:.82rem}
+.entry .t{font-family:var(--hand);font-size:1.5rem;line-height:1.2}
+.entry .s{color:var(--muted);font-size:.92rem;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.empty{color:var(--muted);padding:16px 0}
+.note{color:var(--muted);font-size:.8rem;margin-top:28px}
+@media (prefers-reduced-motion:no-preference){.page{transition:border-color .2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>My Diary</h1>
+      <p class="sub" id="today"></p>
+    </div>
+    <button class="theme" id="theme" type="button">Dark mode</button>
+  </header>
+
+  <section class="page" aria-label="Write an entry">
+    <div class="row">
+      <input type="date" id="date" aria-label="Date">
+      <div class="moods" id="moods" role="group" aria-label="Mood"></div>
+    </div>
+    <div class="row"><input type="text" id="title" placeholder="Title (optional)" aria-label="Title"></div>
+    <textarea id="text" placeholder="Dear diary, today I…" aria-label="Entry"></textarea>
+    <div class="actions">
+      <button class="btn primary" id="save" type="button">Save entry</button>
+      <button class="btn" id="new" type="button">New entry</button>
+      <button class="btn danger" id="del" type="button" hidden>Delete entry</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </section>
+
+  <h2>Past entries</h2>
+  <input type="search" class="search" id="q" placeholder="Search your entries" aria-label="Search entries">
+  <div id="list"></div>
+  <p class="note">Entries are saved privately in this browser on this device. Clearing browser data will remove them.</p>
+</div>
+
+<script>
+(function(){
+  var KEY='diary-entries-v1', MOODS=['😊','😌','😐','😢','😠','😴'];
+  var entries=[], curId=null, mood='', delArmed=false, memStore=null;
+  var $=function(i){return document.getElementById(i)};
+
+  function load(){
+    try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):[]}catch(e){return memStore||[]}
+  }
+  function persist(){
+    try{localStorage.setItem(KEY,JSON.stringify(entries));return true}
+    catch(e){memStore=entries;return false}
+  }
+  function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function pretty(s){var p=s.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function say(m){$('status').textContent=m}
+
+  function drawMoods(){
+    $('moods').innerHTML=MOODS.map(function(m){return '<button type="button" class="mood" data-m="'+m+'" aria-pressed="'+(m===mood)+'" aria-label="Mood '+m+'">'+m+'</button>'}).join('');
+  }
+  $('moods').addEventListener('click',function(e){
+    var b=e.target.closest('.mood');if(!b)return;
+    mood=(mood===b.dataset.m)?'':b.dataset.m;drawMoods();
+  });
+
+  function drawList(){
+    var q=$('q').value.trim().toLowerCase();
+    var rows=entries.slice().sort(function(a,b){return a.date===b.date?b.updated-a.updated:(a.date<b.date?1:-1)})
+      .filter(function(e){return !q||(e.title+' '+e.text).toLowerCase().indexOf(q)>-1});
+    if(!rows.length){$('list').innerHTML='<p class="empty">'+(entries.length?'No entries match your search.':'No entries yet. Write your first one above.')+'</p>';return}
+    $('list').innerHTML=rows.map(function(e){
+      return '<button type="button" class="entry" data-id="'+e.id+'" aria-current="'+(e.id===curId)+'">'
+        +'<div class="meta">'+esc(pretty(e.date))+' '+esc(e.mood||'')+'</div>'
+        +'<div class="t">'+esc(e.title||'Untitled')+'</div>'
+        +'<div class="s">'+esc(e.text)+'</div></button>';
+    }).join('');
+  }
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('.entry');if(!b)return;
+    var en=entries.filter(function(x){return x.id===b.dataset.id})[0];if(!en)return;
+    curId=en.id;$('date').value=en.date;$('title').value=en.title;$('text').value=en.text;mood=en.mood||'';
+    $('del').hidden=false;resetDel();drawMoods();drawList();say('Editing a past entry');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  function blank(){
+    curId=null;mood='';$('date').value=todayStr();$('title').value='';$('text').value='';
+    $('del').hidden=true;resetDel();drawMoods();drawList();say('');
+  }
+  function resetDel(){delArmed=false;$('del').textContent='Delete entry'}
+
+  $('save').addEventListener('click',function(){
+    var text=$('text').value.trim(),title=$('title').value.trim();
+    if(!text&&!title){say('Write something first.');$('text').focus();return}
+    var date=$('date').value||todayStr();
+    if(curId){
+      entries=entries.map(function(e){return e.id===curId?{id:e.id,date:date,mood:mood,title:title,text:text,updated:Date.now()}:e});
+    }else{
+      curId='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      entries.push({id:curId,date:date,mood:mood,title:title,text:text,updated:Date.now()});
+    }
+    var ok=persist();$('del').hidden=false;drawList();
+    say(ok?'Saved.':'Saved for this session only. Browser storage is unavailable.');
+  });
+  $('new').addEventListener('click',blank);
+  $('del').addEventListener('click',function(){
+    if(!delArmed){delArmed=true;$('del').textContent='Tap again to delete';return}
+    entries=entries.filter(function(e){return e.id!==curId});persist();blank();say('Entry deleted.');
+  });
+  $('q').addEventListener('input',drawList);
+
+  function applyTheme(t){
+    if(t){document.documentElement.setAttribute('data-theme',t)}
+    var dark=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    $('theme').textContent=dark?'Light mode':'Dark mode';
+  }
+  $('theme').addEventListener('click',function(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(dark?'light':'dark');
+  });
+
+  $('today').textContent=pretty(todayStr());
+  entries=load();applyTheme();blank();
+})();
+</script>
+</body>
+</html>
