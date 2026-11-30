@@ -1,68 +1,155 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Diary</title>
-<meta name="theme-color" content="#2a2140">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <title>My Diary</title>
+
+  <meta name="theme-color" content="#2a2140">
+  <meta name="description" content="Personal Diary App">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="diary-spilling-icon-192.png">
+  <link rel="apple-touch-icon" href="diary-spilling-icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 <div class="wrap">
+
   <header>
-    <div><h1>My Diary</h1><p class="sub" id="today"></p></div>
-    <button class="theme" id="theme" type="button">Dark mode</button>
+    <div>
+      <h1>My Diary</h1>
+      <p class="sub" id="today"></p>
+    </div>
+
+    <button class="theme" id="theme" type="button">
+      Dark mode
+    </button>
   </header>
 
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="write" aria-selected="true">Write</button>
-    <button class="tab" role="tab" data-tab="year" aria-selected="false">365 days</button>
-    <button class="tab" role="tab" data-tab="list" aria-selected="false">Entries</button>
+  <!-- Navigation Tabs -->
+  <div class="tabs" id="tabs" role="tablist">
+
+    <button class="tab" role="tab"
+      data-tab="write" aria-selected="true">
+      Write
+    </button>
+
+    <button class="tab" role="tab"
+      data-tab="year" aria-selected="false">
+      365 days
+    </button>
+
+    <button class="tab" role="tab"
+      data-tab="list" aria-selected="false">
+      Entries
+    </button>
+
   </div>
 
-  <section id="p-write" class="page" aria-label="Write an entry">
+  <!-- Write Diary -->
+  <section id="p-write" class="page"
+    aria-label="Write an entry">
+
     <div class="row">
       <input type="date" id="date" aria-label="Date">
-      <div class="moods" id="moods" role="group" aria-label="Mood"></div>
+      <div class="moods" id="moods" aria-label="Mood"></div>
     </div>
-    <div class="row"><input type="text" id="title" placeholder="Title (optional)" aria-label="Title"></div>
-    <textarea id="text" placeholder="Dear diary, today I…" aria-label="Entry"></textarea>
+
+    <div class="row">
+      <input type="text" id="title"
+        placeholder="Title (optional)"
+        aria-label="Title">
+    </div>
+
+    <textarea id="text"
+      placeholder="Dear diary, today I..."
+      aria-label="Diary entry"></textarea>
+
     <div class="actions">
-      <button class="btn primary" id="save" type="button">Save entry</button>
-      <button class="btn danger" id="del" type="button" hidden>Delete entry</button>
+      <button class="btn primary" id="save" type="button">
+        Save entry
+      </button>
+
+      <button class="btn danger" id="del"
+        type="button" hidden>
+        Delete entry
+      </button>
+
       <span class="status" id="status" role="status"></span>
     </div>
+
   </section>
 
-  <section id="p-year" hidden aria-label="365 days">
+  <!-- 365 Days Calendar -->
+  <section id="p-year" class="page"
+    hidden aria-label="365 days">
+
     <div class="yearbar">
-      <button class="yr" id="prev" type="button" aria-label="Previous year">‹</button>
+
+      <button class="yr" id="prev"
+        type="button" aria-label="Previous year">
+        ‹
+      </button>
+
       <h2 id="ylabel"></h2>
-      <button class="yr" id="next" type="button" aria-label="Next year">›</button>
+
+      <button class="yr" id="next"
+        type="button" aria-label="Next year">
+        ›
+      </button>
+
     </div>
+
     <p class="stats" id="stats"></p>
+
     <div class="months" id="months"></div>
-    <div class="legend" id="legend"></div>
+
+    <div class="legend" id="legend">
+      <span>Days with entries are highlighted.</span>
+    </div>
+
   </section>
 
-  <section id="p-list" hidden aria-label="All entries">
-    <input type="search" class="search" id="q" placeholder="Search your entries" aria-label="Search entries">
+  <!-- All Entries -->
+  <section id="p-list" class="page"
+    hidden aria-label="All entries">
+
+    <input type="search" id="q"
+      placeholder="Search your entries"
+      aria-label="Search entries">
+
     <div id="list"></div>
+
   </section>
 
-  <p class="note">Entries are saved privately in this browser on this device. Clearing browser data will remove them.</p>
+  <p class="note">
+    Entries are saved privately in this browser on this device.
+    Clearing browser data will remove them.
+  </p>
+
 </div>
+
+<!-- Main JavaScript -->
 <script src="script.js"></script>
-</body>
+
+<!-- Service Worker -->
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js");
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
   });
 }
 </script>
+
+</body>
 </html>
